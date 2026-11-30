@@ -16,7 +16,7 @@
     'meta.description': 'Software and artificial intelligence startup from León, Mexico. AI assistant for WhatsApp, dashboards, automation and HEISS CRM for micro and small businesses. Get your free assessment.',
     'a11y.skip': 'Skip to content',
     'a11y.nav': 'Main',
-    'a11y.home': 'HEISS Data Business Solutions, home',
+    'a11y.homeSuffix': ', home',
     'a11y.lang': 'Language',
     'a11y.menu': 'Open menu',
     'a11y.menuClose': 'Close menu',
@@ -105,7 +105,6 @@
     'crm.title': 'HEISS CRM, your salesperson that never rests',
     'crm.lead': 'A CRM built around your business, with an AI assistant that answers, quotes and logs every customer. In the cloud, with your data kept private.',
     'crm.cta': 'Save my spot',
-    'crm.ctaHref': 'https://wa.me/524794566009?text=I%27d%20like%20to%20save%20my%20spot%20in%20HEISS%20CRM',
     'crm.alt': 'Sample HEISS CRM screen with a menu, sales pipeline and assistant chat',
     'app.biz': 'Your business',
     'app.funnel': 'Pipeline',
@@ -157,8 +156,19 @@
     'legal.home': 'Home',
 
     // Calculator (JS only)
-    'calc.valuetext': '{h} hours per week'
+    'calc.valuetext': '{h} hours per week',
+
+    // WhatsApp message per section (BRIEF 4b). Spanish lives in each link's href in the HTML.
+    'wa.nav': 'Hi, I saw your website and I’d like more information.',
+    'wa.hero': 'Hi, I’m coming from your website and I’d like my free assessment.',
+    'wa.calc': 'Hi, I calculated my savings on your website and I want to get that time back.',
+    'wa.diag': 'Hi, I’d like to book my free assessment.',
+    'wa.ind': 'Hi, I’d like to tell you about my business.',
+    'wa.crm': 'Hi, I’d like to save my spot in HEISS CRM.',
+    'wa.cta': 'Hi, I’d like to request my free assessment.'
   };
+
+  var WA_BASE = 'https://wa.me/524794566009';
 
   // Spanish strings that exist only in JS (not in the HTML).
   var ES_EXTRA = {
@@ -208,6 +218,19 @@
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
       eachAttr(el, function (attr, k) { if (!(k in esCache)) esCache[k] = el.getAttribute(attr); });
     });
+    // Spanish WhatsApp messages, read from the href already in the HTML.
+    document.querySelectorAll('[data-wa]').forEach(function (el) {
+      var k = 'wa.' + el.getAttribute('data-wa');
+      if (k in esCache) return;
+      try { esCache[k] = new URL(el.href).searchParams.get('text'); } catch (e) { /* keep HTML href */ }
+    });
+  }
+
+  function applyWhatsApp(lang) {
+    document.querySelectorAll('[data-wa]').forEach(function (el) {
+      var msg = t('wa.' + el.getAttribute('data-wa'), lang);
+      if (msg) el.setAttribute('href', WA_BASE + '?text=' + encodeURIComponent(msg));
+    });
   }
 
   function applyLang(lang) {
@@ -222,6 +245,7 @@
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
       eachAttr(el, function (attr, k) { var v = t(k, lang); if (v != null) el.setAttribute(attr, v); });
     });
+    applyWhatsApp(lang);
     document.querySelectorAll('[data-lang-block]').forEach(function (el) {
       el.hidden = el.getAttribute('data-lang-block') !== lang;
     });

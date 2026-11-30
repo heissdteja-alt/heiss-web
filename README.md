@@ -24,6 +24,10 @@ Abre `index.html` en el navegador, o sirve la carpeta (por ejemplo `npx serve .`
 - Para un texto nuevo: ponle `data-i18n="seccion.clave"` en el HTML y agrega `'seccion.clave': 'English text'` en `EN`.
 - La primera visita usa el idioma del navegador; la elección se guarda en `localStorage`. `?lang=en` o `?lang=es` la fuerzan.
 
+## Mensajes de WhatsApp por sección
+
+Cada botón de WhatsApp lleva `data-wa="<sección>"` (nav, hero, calc, diag, ind, crm, cta) y abre `wa.me/524794566009` con un mensaje distinto, para saber de dónde viene cada cliente. El mensaje en español está en el `href` del HTML (codificado en URL); el inglés, en las claves `wa.<sección>` del objeto `EN` de `js/main.js`.
+
 ## Calculadora de ahorro
 
 La barra (1–40 horas/semana, valor inicial 10) calcula horas al mes (×4) y días de 8 h al año (×52÷8). La lógica está en `updateCalc()` de `js/main.js`.
