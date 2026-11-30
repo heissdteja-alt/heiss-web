@@ -30,7 +30,7 @@ La barra (1–40 horas/semana, valor inicial 10) calcula horas al mes (×4) y d�
 
 ## Contenido
 
-Nada inventado: ni clientes, ni testimonios, ni métricas, ni logos de terceros. Los chats y tableros son ejemplos ilustrativos genéricos. Correo de contacto: contact@heissdata.com.
+Nada inventado: ni clientes, ni testimonios, ni métricas, ni logos de terceros. Los chats y tableros son ejemplos ilustrativos genéricos. Correo de contacto: contacto@heissdata.com.
 
 ## Enlaces pendientes
 
