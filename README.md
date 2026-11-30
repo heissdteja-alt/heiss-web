@@ -8,8 +8,7 @@ Sitio estático de **HEISS Data Business Solutions** (https://heissdata.com). HT
 index.html                 Página principal (textos en español en el HTML)
 aviso-de-privacidad.html   Aviso de privacidad (LFPDPPP) ES + EN
 css/styles.css             Estilos (réplica del diseño aprobado)
-js/main.js                 Traducciones al inglés, selector ES/EN, menú móvil, animaciones
-js/projects.js             Portafolio (arreglo de proyectos)
+js/main.js                 Traducciones al inglés, selector ES/EN, menú móvil, calculadora, animaciones
 assets/                    Logo, favicon, imagen Open Graph
 _headers                   Cabeceras de seguridad para Cloudflare Pages
 robots.txt, sitemap.xml
@@ -25,25 +24,13 @@ Abre `index.html` en el navegador, o sirve la carpeta (por ejemplo `npx serve .`
 - Para un texto nuevo: ponle `data-i18n="seccion.clave"` en el HTML y agrega `'seccion.clave': 'English text'` en `EN`.
 - La primera visita usa el idioma del navegador; la elección se guarda en `localStorage`. `?lang=en` o `?lang=es` la fuerzan.
 
-## Agregar un proyecto al portafolio
+## Calculadora de ahorro
 
-Edita `js/projects.js` y agrega un objeto al arreglo:
+La barra (1–40 horas/semana, valor inicial 10) calcula horas al mes (×4) y días de 8 h al año (×52÷8). La lógica está en `updateCalc()` de `js/main.js`.
 
-```js
-{
-  accent: 'blue',                                   // 'blue' o 'navy'
-  category: { es: 'Datos · Reportes', en: 'Data · Reporting' },
-  title:    { es: 'Título en español', en: 'English title' },
-  before:   { es: 'cómo era antes.', en: 'how it was before.' },   // opcional
-  after:    { es: 'cómo es ahora.',  en: 'how it is now.' },       // opcional
-  // description: { es: '...', en: '...' },  // si no usas before/after
-  tags: ['Python', 'IA|AI'],                        // 'es|en' si la etiqueta cambia con el idioma
-  link: { href: 'https://github.com/...', es: 'Ver el proyecto →', en: 'View the project →' }
-  // o, sin enlace: note: { es: 'Caso privado', en: 'Private case' }
-}
-```
+## Contenido
 
-Reglas: nada inventado (clientes, métricas, testimonios) y proyectos privados sin nombres de empresas ni datos de clientes.
+Nada inventado: ni clientes, ni testimonios, ni métricas, ni logos de terceros. Los chats y tableros son ejemplos ilustrativos genéricos. Correo de contacto: contact@heissdata.com.
 
 ## Enlaces pendientes
 

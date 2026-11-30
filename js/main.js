@@ -1,4 +1,4 @@
-/* HEISS Data Business Solutions — i18n (ES/EN), menu, projects, reveal on scroll. Vanilla JS, no build. */
+/* HEISS Data Business Solutions — i18n (ES/EN), menu, savings calculator, reveal on scroll. Vanilla JS, no build. */
 (function () {
   'use strict';
 
@@ -8,112 +8,163 @@
     upwork: ''    // TODO: URL de Upwork
   };
 
-  var WA = 'https://wa.me/524794566009';
   var STORAGE_KEY = 'heiss-lang';
 
-  // English strings. Spanish is the source text already in the HTML.
+  // English strings. Spanish is the source text already in the HTML (same key in data-i18n*).
   var EN = {
-    'meta.title': 'HEISS Data Business Solutions — Data and AI for small businesses',
-    'meta.description': 'Mexican software and artificial intelligence startup. We build HEISS CRM, a tailored CRM with a virtual sales assistant, plus automations for micro and small businesses.',
+    'meta.title': 'HEISS Data Business Solutions — AI and automation for small businesses',
+    'meta.description': 'Software and artificial intelligence startup from León, Mexico. AI assistant for WhatsApp, dashboards, automation and HEISS CRM for micro and small businesses. Get your free assessment.',
     'a11y.skip': 'Skip to content',
     'a11y.nav': 'Main',
     'a11y.home': 'HEISS Data Business Solutions, home',
     'a11y.lang': 'Language',
     'a11y.menu': 'Open menu',
     'a11y.menuClose': 'Close menu',
-    'a11y.benefits': 'Benefits',
+    'a11y.wa': 'WhatsApp +52 479 456 6009',
     'a11y.footer': 'Footer links',
-    'top.email': 'Email:',
-    'top.coverage': 'Serving all of Mexico',
-    'nav.platform': 'Platform',
+
     'nav.solutions': 'Solutions',
-    'nav.projects': 'Projects',
-    'nav.about': 'About',
-    'nav.contact': 'Contact',
-    'nav.cta': 'Free assessment',
-    'hero.pill': 'Digital solutions for micro and small businesses',
-    'hero.title': 'Grow your business with <span class="accent">data and artificial intelligence.</span>',
-    'hero.lead': 'The technology big companies use, now tailored and affordable for your business. No hassle and no IT team required.',
-    'hero.cta': 'Get your free assessment',
-    'hero.crm': 'Discover HEISS CRM',
-    'hero.dashAlt': 'Sample business dashboard with growing sales and automated tasks',
-    'dash.title': 'Your business sales',
-    'dash.badge': 'Growing',
-    'dash.d1': 'Mon', 'dash.d2': 'Tue', 'dash.d3': 'Wed', 'dash.d4': 'Thu', 'dash.d5': 'Fri', 'dash.d6': 'Sat',
-    'dash.c1': 'Inventory updated automatically',
-    'dash.c2': 'New customers saved to your CRM',
-    'dash.c3': 'Report sent to your WhatsApp',
-    'dash.float': 'All done by 8:00 am, without lifting a finger',
-    'tiles.t1': 'Get your time back',
-    'tiles.p1': 'Repetitive work runs on its own: reports, data entry and customer follow-up.',
-    'tiles.t2': 'Sell more with data',
-    'tiles.p2': 'Know what sells, to whom and when, on one clear dashboard.',
-    'tiles.t3': 'Start risk-free',
-    'tiles.p3': 'Free first assessment. We tell you what to automate first and what it would cost.',
-    'tiles.link': 'Book via WhatsApp',
-    'product.tag': 'OUR PLATFORM · EARLY ACCESS',
-    'product.title': 'HEISS CRM: your AI-powered sales team',
-    'product.lead': 'A cloud platform that builds a CRM tailored to each business, with a virtual sales assistant that answers, quotes and follows up over chat.',
-    'product.early': 'Join early access',
-    'product.earlyHref': WA + '?text=' + encodeURIComponent("I'd like to join the HEISS CRM early access"),
-    'product.demo': 'Watch demo',
-    'product.demoHref': WA + '?text=' + encodeURIComponent("I'd like to see a HEISS CRM demo"),
-    'product.mockAlt': 'Sample HEISS CRM view with sales stages and a chat handled by the virtual sales assistant',
-    'product.how': '<strong>How it works:</strong> 1. Set up your business → 2. Connect your channels → 3. AI answers and records',
-    'product.stack': 'Cloud · Python · PostgreSQL · Large language models (AI)',
-    'crm.funnel': 'Sales pipeline',
-    'crm.new': 'New', 'crm.quoted': 'Quoted', 'crm.won': 'Won',
-    'crm.c1': 'Customer · WhatsApp', 'crm.c2': 'Customer · Web', 'crm.c3': 'Customer · Telegram', 'crm.c4': 'Deal closed',
-    'crm.m1': 'Hi, do you have the blue model in stock?',
-    'crm.m2': 'Hi! Yes, we have 3 options. Shall I share prices and set one aside for you?',
-    'crm.meta': 'Virtual sales assistant · replied instantly',
-    'feat.t1': 'Tailored CRM, no coding', 'feat.p1': 'Fields, stages and reports for your industry.',
-    'feat.t2': '24/7 virtual sales assistant', 'feat.p2': 'Answers, recommends and records every customer.',
-    'feat.t3': 'Automatic reports', 'feat.p3': "Today's sales on your phone.",
-    'feat.t4': 'Isolated, secure data', 'feat.p4': 'Each business in its own private space.',
-    'sol.eyebrow': 'Solutions',
-    'sol.title': 'Picture your business like this',
-    'sol.lead': 'New solutions a small business can already use today.',
-    'sol.t1': 'Your WhatsApp answers on its own', 'sol.p1': 'An AI assistant answers, quotes and takes orders at any hour.', 'sol.k1': 'AI assistants',
-    'sol.t2': 'Your sales on your phone', 'sol.p2': 'Every morning you get a clear summary of how your business is doing.', 'sol.k2': 'Reports and dashboards',
-    'sol.t3': 'Zero manual data entry', 'sol.p3': 'Inventory, orders and invoices stay in sync, no copy and paste.', 'sol.k3': 'Automation',
-    'sol.t4': 'New customers every week', 'sol.p4': 'We find businesses and people looking for what you sell.', 'sol.k4': 'Prospecting and CRM',
-    'band.title': 'Big companies already decide with data. <span class="accent">Now your business can too.</span>',
-    'band.lead': 'You don’t need servers, developers or technical know-how. We take care of everything.',
-    'band.q1': '“I’m not sure how much I sell or what I actually make”', 'band.a1': '→ Clear reports that build themselves',
-    'band.q2': '“I have no one to handle the technical side”', 'band.a2': '→ We set it up and maintain it',
-    'band.q3': '“I think it’s too expensive for me”', 'band.a3': '→ We start small and grow with you',
-    'proj.eyebrow': 'Portfolio',
-    'proj.title': 'Projects already at work',
-    'proj.before': 'Before:', 'proj.after': 'Now:',
-    'steps.eyebrow': 'Process',
+    'nav.diag': 'Free assessment',
+    'nav.faq': 'FAQ',
+
+    'hero.pill': 'Made in León, Mexico, for businesses like yours',
+    'hero.title': 'While you run your business, artificial intelligence takes care of your customers.',
+    'hero.lead': 'We answer your WhatsApp, put your numbers in order and automate the repetitive work. You focus on selling.',
+    'hero.cta': 'Get my free assessment',
+    'hero.calc': 'See how much time you lose ↓',
+    'hero.note': 'No commitment · No technical skills needed · Start small',
+    'hero.phoneAlt': 'Phone showing a WhatsApp chat answered by the business’s AI assistant',
+    'phone.name': 'Your business',
+    'phone.status': 'AI assistant · replies instantly',
+    'phone.m1': 'Hi, do you have this model in size 9?',
+    'phone.m2': 'Hi! Yes, in black and brown. Shall I hold one for you or ship it?',
+    'phone.m3': 'Please hold the black one',
+    'phone.m4': 'Done ✓ It’s on hold under your name. See you tomorrow.',
+    'phone.badge': 'Sale logged in your CRM',
+
+    'pain.title': 'Every unanswered message is a customer <span class="accent">walking over to the competition.</span>',
+    'pain.p1': 'You’re answering WhatsApp late into the night.',
+    'pain.p2': 'You’re not sure how much you sold or what you actually made.',
+    'pain.p3': 'You spend hours copying data between spreadsheets and notebooks.',
+
+    'calc.eyebrow': 'CALCULATE YOUR SAVINGS',
+    'calc.title': 'How many hours a week go into repetitive tasks?',
+    'calc.lead': 'Entering orders, building reports, answering the same questions, moving data from one file to another. Move the slider.',
+    'calc.label': 'Hours per week',
+    'calc.month': 'Per month that’s',
+    'calc.hours': 'hours',
+    'calc.year': 'Per year that’s',
+    'calc.days': 'days',
+    'calc.days8': 'of 8-hour workdays',
+    'calc.q': 'What would you do with that time? Sell more, rest, grow?',
+    'calc.cta': 'I want that time back',
+    'calc.foot': 'A reference estimate based on your input. In the free assessment we look at how much can be automated in your case.',
+
+    'diag.tag': 'FREE · NO COMMITMENT',
+    'diag.title': 'Start with a free assessment of your business',
+    'diag.lead': 'In a 30-minute call we tell you what to automate first, how much time you could save and what it would cost. You decide whether we move forward.',
+    'diag.cta': 'Book my assessment',
+    'diag.t1': 'We review how you work today',
+    'diag.p1': 'Sales, orders, customers and the files you use.',
+    'diag.t2': 'We find where you lose time and sales',
+    'diag.p2': 'And what is worth automating first.',
+    'diag.t3': 'We hand you a plan with a clear price',
+    'diag.p3': 'In stages, so you can start small.',
+
+    'sol.eyebrow': 'SOLUTIONS',
+    'sol.title': 'Big-company technology, tailored to yours',
+    'sol.t1': 'AI assistant for WhatsApp',
+    'sol.p1': 'Answers, quotes, holds items and books appointments 24/7. No customer is left waiting.',
+    'sol.k1': 'MOST REQUESTED',
+    'sol.t2': 'Dashboards and reports',
+    'sol.p2': 'Clear sales, inventory and profit on your phone every morning. In Power BI or Excel.',
+    'sol.t3': 'Process automation',
+    'sol.p3': 'Data entry, reports and alerts that run on their own. No more copy and paste.',
+    'sol.t4': 'Tailored CRM',
+    'sol.p4': 'All your customers, quotes and follow-ups in one place. No sale gets forgotten.',
+    'sol.t5': 'Your data in order',
+    'sol.p5': 'We merge and clean your scattered spreadsheets into one reliable database.',
+    'sol.t6': 'Market intelligence',
+    'sol.p6': 'Competitor prices and new leads, ready to contact.',
+
+    'ind.eyebrow': 'FOR YOUR INDUSTRY',
+    'ind.title': 'For the business that started with a dream and wants to go further',
+    'ind.t1': 'Footwear and leather',
+    'ind.p1': 'Orders, production and leather inventory on one dashboard.',
+    'ind.t2': 'Shops and retail',
+    'ind.p2': 'Up-to-date inventory and a WhatsApp that sells on its own.',
+    'ind.t3': 'Services',
+    'ind.p3': 'Booked appointments and automatic reminders.',
+    'ind.t4': 'Restaurants',
+    'ind.p4': 'Orders and reservations over WhatsApp, daily sales on your phone.',
+    'ind.anyTitle': 'Don’t see your industry? This is for you too.',
+    'ind.anyText': 'Behind every micro and small business is someone who gets up early, knows their customers by name and dreams of seeing what they built grow. If that’s you, whatever your industry or size, we put technology to work for your dream.',
+    'ind.cta': 'Tell us about your business',
+
+    'crm.tag': 'OUR PLATFORM · EARLY ACCESS',
+    'crm.title': 'HEISS CRM, your salesperson that never rests',
+    'crm.lead': 'A CRM built around your business, with an AI assistant that answers, quotes and logs every customer. In the cloud, with your data kept private.',
+    'crm.cta': 'Save my spot',
+    'crm.ctaHref': 'https://wa.me/524794566009?text=I%27d%20like%20to%20save%20my%20spot%20in%20HEISS%20CRM',
+    'crm.alt': 'Sample HEISS CRM screen with a menu, sales pipeline and assistant chat',
+    'app.biz': 'Your business',
+    'app.funnel': 'Pipeline',
+    'app.clients': 'Customers',
+    'app.convs': 'Conversations',
+    'app.reports': 'Reports',
+    'app.new': 'New',
+    'app.quoted': 'Quoted',
+    'app.won': 'Won',
+    'app.c1': 'Customer · WhatsApp',
+    'app.c2': 'Customer · Web',
+    'app.closed': 'Sale closed ✓',
+    'app.ai': 'AI assistant',
+    'app.q': 'Can you send me the quote?',
+    'app.a': 'Sure, here it is. Shall I book you in for this week?',
+    'app.logged': 'Logged in the CRM automatically',
+
     'steps.title': 'Getting started is this easy',
-    'steps.t1': 'A free conversation', 'steps.p1': 'You tell us how your business works.',
-    'steps.t2': 'A clear proposal', 'steps.p2': 'What we’ll do, how long it takes and what it costs.',
-    'steps.t3': 'We build it', 'steps.p3': 'And test it with you before handing it over.',
-    'steps.t4': 'We stay with you', 'steps.p4': 'Support and improvements as you grow.',
-    'about.eyebrow': 'About us',
-    'about.title': 'A Mexican startup bringing AI to small businesses',
-    'about.text': 'HEISS Data Business Solutions was born in León, Guanajuato, so that micro and small businesses can use data, automation and artificial intelligence without needing a technical team. We build HEISS CRM and custom cloud solutions.',
-    'about.founded': '<strong>Founded:</strong> 2026',
-    'about.hq': '<strong>Headquarters:</strong> León, Gto., Mexico',
-    'cta.title': 'Got a process that eats up your time?',
-    'cta.lead': 'Tell us about it. The first assessment is free, with no commitment.',
-    'cta.wa': 'Message us on WhatsApp',
-    'footer.copy': '© 2026 HEISS Data Business Solutions · Software and AI startup · León, Gto., Mexico',
+    'steps.t1': 'You tell us',
+    'steps.p1': 'A free 30-minute assessment of your business.',
+    'steps.t2': 'We build it',
+    'steps.p2': 'Clear price, you pay in stages and see progress from the first one.',
+    'steps.t3': 'You sell more',
+    'steps.p3': 'And we keep it running.',
+
+    'faq.title': 'What business owners ask us',
+    'faq.q1': 'Is it expensive?',
+    'faq.a1': 'We start with whatever saves you the most time and grow with you. The assessment is free and we tell you the price before we begin.',
+    'faq.q2': 'Do I need to know about technology?',
+    'faq.a2': 'No. We set everything up and show you how to use it in minutes.',
+    'faq.q3': 'Is my data safe?',
+    'faq.a3': 'Yes. Each business has its own private space in the cloud, and your data is yours.',
+    'faq.q4': 'How long does it take?',
+    'faq.a4': 'It depends on the project. We work in stages so you see results from the first delivery.',
+
+    'cta.title': 'Contact',
+    'cta.quote': '“We created HEISS so that the technology big companies use also works for small businesses.”',
+    'cta.by': 'The HEISS Data Business Solutions team · Startup from León, Mexico',
+    'cta.note': 'We work with only a few businesses at a time so we can stay close to each one.',
+    'cta.wa': 'Get my free assessment',
+
+    'footer.tag': 'Software and AI startup · León, Gto., Mexico',
     'footer.privacy': 'Privacy notice',
+
+    // Privacy notice page
+    'legal.metaTitle': 'Privacy notice — HEISS Data Business Solutions',
+    'legal.metaDesc': 'HEISS Data Business Solutions privacy notice under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties.',
     'legal.back': 'Back to home',
-    'legal.home': 'Home'
+    'legal.home': 'Home',
+
+    // Calculator (JS only)
+    'calc.valuetext': '{h} hours per week'
   };
-  // Page-specific meta for the privacy notice.
-  if (/aviso-de-privacidad/.test(window.location.pathname)) {
-    EN['meta.title'] = 'Privacy notice — HEISS Data Business Solutions';
-    EN['meta.description'] = 'HEISS Data Business Solutions privacy notice under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties.';
-  }
+
+  // Spanish strings that exist only in JS (not in the HTML).
   var ES_EXTRA = {
     'a11y.menu': 'Abrir menú',
     'a11y.menuClose': 'Cerrar menú',
-    'proj.before': 'Antes:', 'proj.after': 'Ahora:'
+    'calc.valuetext': '{h} horas a la semana'
   };
 
   var esCache = {}; // original Spanish captured from the DOM
@@ -129,13 +180,20 @@
     var saved = safeGet(STORAGE_KEY);
     if (saved === 'en' || saved === 'es') return { lang: saved, forced: false };
     var nav = (navigator.languages && navigator.languages[0]) || navigator.language || 'es';
-    return { lang: /^es\b/i.test(nav) ? 'es' : (/^en\b/i.test(nav) ? 'en' : 'es'), forced: false };
+    return { lang: /^en\b/i.test(nav) ? 'en' : 'es', forced: false };
   }
 
   function t(key, lang) {
     if (lang === 'en' && Object.prototype.hasOwnProperty.call(EN, key)) return EN[key];
     if (Object.prototype.hasOwnProperty.call(esCache, key)) return esCache[key];
     return ES_EXTRA[key];
+  }
+
+  function eachAttr(el, fn) {
+    el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
+      var p = pair.split(':');
+      fn(p[0].trim(), p.slice(1).join(':').trim());
+    });
   }
 
   function captureSpanish() {
@@ -148,10 +206,7 @@
       if (!(k in esCache)) esCache[k] = el.innerHTML;
     });
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
-      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
-        var p = pair.split(':'); var attr = p[0].trim(); var k = p.slice(1).join(':').trim();
-        if (!(k in esCache)) esCache[k] = el.getAttribute(attr);
-      });
+      eachAttr(el, function (attr, k) { if (!(k in esCache)) esCache[k] = el.getAttribute(attr); });
     });
   }
 
@@ -165,10 +220,7 @@
       var v = t(el.getAttribute('data-i18n-html'), lang); if (v != null) el.innerHTML = v;
     });
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
-      el.getAttribute('data-i18n-attr').split(';').forEach(function (pair) {
-        var p = pair.split(':'); var attr = p[0].trim(); var k = p.slice(1).join(':').trim();
-        var v = t(k, lang); if (v != null) el.setAttribute(attr, v);
-      });
+      eachAttr(el, function (attr, k) { var v = t(k, lang); if (v != null) el.setAttribute(attr, v); });
     });
     document.querySelectorAll('[data-lang-block]').forEach(function (el) {
       el.hidden = el.getAttribute('data-lang-block') !== lang;
@@ -183,46 +235,23 @@
       var open = toggle.getAttribute('aria-expanded') === 'true';
       toggle.setAttribute('aria-label', t(open ? 'a11y.menuClose' : 'a11y.menu', lang));
     }
-    renderProjects(lang);
+    updateCalc();
   }
 
-  function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, function (c) {
-      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
-    });
+  // Savings calculator: hours/week -> hours/month (x4) and 8-hour days per year (x52/8).
+  function updateCalc() {
+    var r = document.getElementById('horas');
+    if (!r) return;
+    var h = parseInt(r.value, 10) || 0;
+    document.getElementById('out-horas').textContent = h;
+    document.getElementById('out-mes').textContent = h * 4;
+    document.getElementById('out-dias').textContent = Math.round(h * 52 / 8);
+    r.setAttribute('aria-valuetext', String(t('calc.valuetext', current)).replace('{h}', h));
   }
 
-  function renderProjects(lang) {
-    var list = document.getElementById('projects-list');
-    var data = window.HEISS_PROJECTS;
-    if (!list || !Array.isArray(data)) return;
-    var L = function (o) { return o ? (o[lang] || o.es || '') : ''; };
-    var html = data.map(function (p) {
-      var body = p.before && p.after
-        ? '<strong>' + escapeHtml(t('proj.before', lang)) + '</strong> ' + escapeHtml(L(p.before)) +
-          ' <strong>' + escapeHtml(t('proj.after', lang)) + '</strong> ' + escapeHtml(L(p.after))
-        : escapeHtml(L(p.description));
-      var tags = (p.tags || []).map(function (tag) {
-        var parts = String(tag).split('|');
-        return '<li>' + escapeHtml(lang === 'en' && parts[1] ? parts[1] : parts[0]) + '</li>';
-      }).join('');
-      var foot = '';
-      if (p.link && p.link.href) {
-        var external = /^https?:/i.test(p.link.href);
-        foot = '<a class="project-link" href="' + escapeHtml(p.link.href) + '"' + (external ? ' rel="noopener"' : '') + '>' + escapeHtml(L(p.link)) + '</a>';
-      } else if (p.note) {
-        foot = '<span class="project-note">' + escapeHtml(L(p.note)) + '</span>';
-      }
-      return '<article class="project reveal is-visible' + (p.accent === 'blue' ? ' accent-blue' : '') + '">' +
-        '<div class="project-strip" aria-hidden="true"></div>' +
-        '<div class="project-body">' +
-        '<span class="project-cat">' + escapeHtml(L(p.category)) + '</span>' +
-        '<h3>' + escapeHtml(L(p.title)) + '</h3>' +
-        '<p>' + body + '</p>' +
-        (tags ? '<ul class="chips" aria-label="' + (lang === 'en' ? 'Technologies' : 'Tecnologías') + '">' + tags + '</ul>' : '') +
-        foot + '</div></article>';
-    }).join('');
-    list.innerHTML = html;
+  function setupCalc() {
+    var r = document.getElementById('horas');
+    if (r) r.addEventListener('input', updateCalc);
   }
 
   function setupTodoLinks() {
@@ -230,6 +259,11 @@
       var url = LINKS[a.getAttribute('data-todo')];
       if (url) { a.href = url; a.rel = 'noopener'; } else { a.hidden = true; a.style.display = 'none'; }
     });
+  }
+
+  function setupYear() {
+    var y = String(new Date().getFullYear());
+    document.querySelectorAll('.js-year').forEach(function (el) { el.textContent = y; });
   }
 
   function setupMenu() {
@@ -279,8 +313,10 @@
 
   captureSpanish();
   setupTodoLinks();
+  setupYear();
   setupMenu();
   setupLangSwitch();
+  setupCalc();
   var d = detectLang();
   if (d.forced) safeSet(STORAGE_KEY, d.lang);
   applyLang(d.lang);
