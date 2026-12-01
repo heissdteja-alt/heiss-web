@@ -155,6 +155,14 @@
     'legal.back': 'Back to home',
     'legal.home': 'Home',
 
+    // 404 page
+    'nf.metaTitle': 'Page not found — HEISS Data Business Solutions',
+    'nf.metaDesc': 'The page you are looking for does not exist. Go back to the HEISS Data Business Solutions home page.',
+    'nf.title': 'This page doesn’t exist',
+    'nf.lead': 'The link may be mistyped or the page may have moved. From the home page you’ll find everything we do for your business.',
+    'nf.home': 'Back to home',
+    'nf.wa': 'Message us on WhatsApp',
+
     // Calculator (JS only)
     'calc.valuetext': '{h} hours per week',
 

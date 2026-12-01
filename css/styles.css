@@ -359,6 +359,24 @@ img, svg { max-width: 100%; }
 .legal [hidden] { display: none; }
 .todo { background: var(--blue-soft); color: var(--navy); padding: 0 4px; border-radius: 4px; }
 
+/* ---------- 404 (same block language as the final CTA) ---------- */
+.page-404 { min-height: 100vh; display: flex; flex-direction: column; }
+.page-404 main { flex: 1; }
+.nf-section { width: 100%; padding-top: 16px; padding-bottom: 80px; }
+.nf {
+  position: relative; overflow: hidden; border-radius: var(--r-block); background: var(--navy); color: var(--white);
+  padding: 72px 64px;
+}
+.nf-copy { position: relative; max-width: 640px; display: flex; flex-direction: column; gap: 24px; }
+.nf-code { font-family: var(--font-head); font-size: clamp(40px, 5.4vw, 68px); font-weight: 800; line-height: 1; color: var(--blue-light); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.nf h1 { margin: 0; font-size: clamp(30px, 3.8vw, 46px); line-height: 1.1; font-weight: 800; }
+.nf p { margin: 0; font-size: 18px; line-height: 1.6; color: var(--on-dark); }
+@media (max-width: 720px) {
+  .nf-section { padding-bottom: 64px; }
+  .nf { padding: 40px 24px; border-radius: var(--r-card); }
+  .nf .actions .btn { width: 100%; }
+}
+
 /* ---------- Reveal on scroll ---------- */
 .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .6s ease, transform .6s ease; }
 .js .reveal.is-visible { opacity: 1; transform: none; }
