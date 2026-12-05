@@ -38,7 +38,7 @@ Nada inventado: ni clientes, ni testimonios, ni métricas, ni logos de terceros.
 
 ## Enlaces pendientes
 
-Los enlaces de LinkedIn y Upwork del pie están ocultos hasta que se llenen en el objeto `LINKS` al inicio de `js/main.js`.
+El enlace de Upwork del pie está oculto hasta que se llene en el objeto `LINKS` al inicio de `js/main.js`. LinkedIn y "Fundada por Pablo Teja" apuntan a https://www.linkedin.com/in/pablo-teja.
 
 ## Publicar (Cloudflare Pages)
 

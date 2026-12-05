@@ -4,7 +4,6 @@
 
   // Enlaces pendientes (TODO). Mientras estén vacíos, los enlaces con data-todo se ocultan.
   var LINKS = {
-    linkedin: '', // TODO: URL de LinkedIn
     upwork: ''    // TODO: URL de Upwork
   };
 
@@ -148,6 +147,7 @@
 
     'footer.tag': 'Software and AI startup · León, Gto., Mexico',
     'footer.privacy': 'Privacy notice',
+    'footer.founded': 'Founded by',
 
     // Privacy notice page
     'legal.metaTitle': 'Privacy notice — HEISS Data Business Solutions',

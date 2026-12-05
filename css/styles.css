@@ -342,6 +342,8 @@ img, svg { max-width: 100%; }
 .site-footer { background: var(--graphite-dark); color: var(--on-dark); }
 .site-footer .wrap { padding-top: 24px; padding-bottom: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-size: 14px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.footer-meta { display: flex; flex-direction: column; }
+.site-footer .footer-founder a { text-decoration-color: currentColor; }
 .site-footer a { color: var(--on-dark); display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: color .15s ease, text-decoration-color .15s ease; }
 .site-footer a:hover { color: var(--white); text-decoration-color: currentColor; }
 .site-footer a:active { color: var(--blue-light); }
