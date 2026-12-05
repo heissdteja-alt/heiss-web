@@ -36,3 +36,4 @@ El sistema de diseño ya está definido en `DESIGN.md` (no hace falta elegir una
 - Sin cookies; el sitio queda listo para activar Cloudflare Web Analytics desde el panel.
 - No toques los registros DNS de correo (MX, SPF, DKIM, DMARC, zoho-verification).
 - Antes de `git push` o `wrangler pages deploy`, pide confirmación al usuario.
+- Despliega solo con `.\publicar.ps1` (sube `dist/`), nunca con `wrangler pages deploy .`: publicaría los documentos internos. Si agregas un archivo público, súmalo a `$publicos` en el script.

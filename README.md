@@ -12,6 +12,13 @@ js/main.js                 Traducciones al inglés, selector ES/EN, menú móvil
 assets/                    Logo, favicon, imagen Open Graph
 _headers                   Cabeceras de seguridad para Cloudflare Pages
 robots.txt, sitemap.xml
+publicar.ps1               Prepara dist/ con los archivos públicos y despliega
+
+Documentos internos (no se publican):
+CLAUDE.md                  Reglas del proyecto para Claude Code
+BRIEF_SITIO.md             Brief del sitio
+DESIGN.md                  Tokens de diseño
+diseno-referencia.html     Diseño aprobado de referencia
 ```
 
 ## Ver en local
@@ -55,10 +62,15 @@ Cada vez que cambies algo:
 git add -A
 git commit -m "feat: describe el cambio"
 git push
-npx wrangler pages deploy . --project-name heiss-web --branch main
+.\publicar.ps1
 ```
 
-El despliegue sube la carpeta tal cual (no hay build). Archivos como `README.md` también se publican; no pongas nada privado en el repo.
+`publicar.ps1` borra y vuelve a crear `dist/`. Copia ahí solo los archivos públicos (`index.html`, `aviso-de-privacidad.html`, `404.html`, `_headers`, `robots.txt`, `sitemap.xml`, `css/`, `js/` y `assets/`) y ejecuta `npx wrangler pages deploy dist --project-name heiss-web`. Los documentos internos (`README.md`, `CLAUDE.md`, `BRIEF_SITIO.md`, `DESIGN.md`, `diseno-referencia.html`) no se suben. `dist/` está en `.gitignore`.
+
+- Para revisar qué se subiría sin desplegar: `.\publicar.ps1 -SoloPreparar`
+- Si agregas una página o archivo público nuevo, súmalo a la lista `$publicos` del script.
+- Si PowerShell bloquea el script por la política de ejecución, ejecútalo así: `powershell -ExecutionPolicy Bypass -File .\publicar.ps1`
+- Wrangler toma la rama de git actual. Despliega desde `main` para publicar en producción; desde otra rama se crea una vista previa.
 
 ## Dominio
 
