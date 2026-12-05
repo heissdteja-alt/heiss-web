@@ -57,7 +57,7 @@ if ($SoloPreparar) {
 }
 
 # 4. Desplegar.
-npx wrangler pages deploy dist --project-name heiss-web
+npx wrangler pages deploy dist --project-name heiss-web --branch main
 if ($LASTEXITCODE -ne 0) {
   Write-Error "El despliegue falló (código $LASTEXITCODE)."
 }

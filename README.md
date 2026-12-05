@@ -65,12 +65,12 @@ git push
 .\publicar.ps1
 ```
 
-`publicar.ps1` borra y vuelve a crear `dist/`. Copia ahí solo los archivos públicos (`index.html`, `aviso-de-privacidad.html`, `404.html`, `_headers`, `robots.txt`, `sitemap.xml`, `css/`, `js/` y `assets/`) y ejecuta `npx wrangler pages deploy dist --project-name heiss-web`. Los documentos internos (`README.md`, `CLAUDE.md`, `BRIEF_SITIO.md`, `DESIGN.md`, `diseno-referencia.html`) no se suben. `dist/` está en `.gitignore`.
+`publicar.ps1` borra y vuelve a crear `dist/`. Copia ahí solo los archivos públicos (`index.html`, `aviso-de-privacidad.html`, `404.html`, `_headers`, `robots.txt`, `sitemap.xml`, `css/`, `js/` y `assets/`) y ejecuta `npx wrangler pages deploy dist --project-name heiss-web --branch main`. Los documentos internos (`README.md`, `CLAUDE.md`, `BRIEF_SITIO.md`, `DESIGN.md`, `diseno-referencia.html`) no se suben. `dist/` está en `.gitignore`.
 
 - Para revisar qué se subiría sin desplegar: `.\publicar.ps1 -SoloPreparar`
 - Si agregas una página o archivo público nuevo, súmalo a la lista `$publicos` del script.
 - Si PowerShell bloquea el script por la política de ejecución, ejecútalo así: `powershell -ExecutionPolicy Bypass -File .\publicar.ps1`
-- Wrangler toma la rama de git actual. Despliega desde `main` para publicar en producción; desde otra rama se crea una vista previa.
+- El script usa `--branch main`, así que siempre publica en producción, aunque estés en otra rama de git.
 
 ## Dominio
 
